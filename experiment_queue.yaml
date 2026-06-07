@@ -1,0 +1,62 @@
+version: 1
+description: Deterministic queue for experiment execution. Kaggle submission stays
+  human-gated.
+human_gates:
+  kaggle_submission: true
+  major_direction_change: true
+tasks:
+- id: lgbm_v003_seed7
+  kind: experiment
+  status: done
+  config: configs/baseline_lgbm_v003_error_features_seed7.yaml
+  run_id: 20260607_0845_v003_error_features_lightgbm_baseline_lgbm_seed7
+  run_dir: outputs/20260607_0845_v003_error_features_lightgbm_baseline_lgbm_seed7
+  submission_path: outputs/20260607_0845_v003_error_features_lightgbm_baseline_lgbm_seed7/submission.csv
+- id: lgbm_v003_seed21
+  kind: experiment
+  status: done
+  config: configs/baseline_lgbm_v003_error_features_seed21.yaml
+  run_id: 20260607_0846_v003_error_features_lightgbm_baseline_lgbm_seed21
+  run_dir: outputs/20260607_0846_v003_error_features_lightgbm_baseline_lgbm_seed21
+  submission_path: outputs/20260607_0846_v003_error_features_lightgbm_baseline_lgbm_seed21/submission.csv
+- id: lgbm_v003_seed42
+  kind: experiment
+  status: done
+  config: configs/baseline_lgbm_v003_error_features_seed42.yaml
+  run_id: 20260607_0847_v003_error_features_lightgbm_baseline_lgbm_seed42
+  run_dir: outputs/20260607_0847_v003_error_features_lightgbm_baseline_lgbm_seed42
+  submission_path: outputs/20260607_0847_v003_error_features_lightgbm_baseline_lgbm_seed42/submission.csv
+- id: lgbm_v003_seed2026
+  kind: experiment
+  status: done
+  config: configs/baseline_lgbm_v003_error_features_seed2026.yaml
+  run_id: 20260607_0848_v003_error_features_lightgbm_baseline_lgbm_seed2026
+  run_dir: outputs/20260607_0848_v003_error_features_lightgbm_baseline_lgbm_seed2026
+  submission_path: outputs/20260607_0848_v003_error_features_lightgbm_baseline_lgbm_seed2026/submission.csv
+- id: lgbm_v003_seed3407
+  kind: experiment
+  status: done
+  config: configs/baseline_lgbm_v003_error_features_seed3407.yaml
+  run_id: 20260607_0849_v003_error_features_lightgbm_baseline_lgbm_seed3407
+  run_dir: outputs/20260607_0849_v003_error_features_lightgbm_baseline_lgbm_seed3407
+  submission_path: outputs/20260607_0849_v003_error_features_lightgbm_baseline_lgbm_seed3407/submission.csv
+- id: lgbm_v003_multiseed_average
+  kind: average
+  status: done
+  member_task_ids:
+  - lgbm_v003_seed7
+  - lgbm_v003_seed21
+  - lgbm_v003_seed42
+  - lgbm_v003_seed2026
+  - lgbm_v003_seed3407
+  output_dir: outputs/20260607_0850_v003_error_features_lightgbm_multiseed_log_average
+  run_id: 20260607_0850_v003_error_features_lightgbm_multiseed_log_average
+  run_dir: outputs/20260607_0850_v003_error_features_lightgbm_multiseed_log_average
+  submission_path: outputs/20260607_0850_v003_error_features_lightgbm_multiseed_log_average/submission.csv
+- id: human_review_second_candidate
+  kind: human_gate
+  status: pending
+  message: Compare seed3407 and the 5-seed log average before a second Kaggle submission.
+  candidates:
+  - outputs/20260607_0849_v003_error_features_lightgbm_baseline_lgbm_seed3407/submission.csv
+  - outputs/20260607_0850_v003_error_features_lightgbm_multiseed_log_average/submission.csv

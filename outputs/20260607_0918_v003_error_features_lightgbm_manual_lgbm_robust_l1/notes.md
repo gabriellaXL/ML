@@ -1,0 +1,27 @@
+# Run Notes
+
+## Goal
+manual_lgbm_robust_l1
+
+## Data / Feature Version
+v003_error_features; 260 model features.
+
+## Model
+lightgbm; no Optuna, target encoding, pseudo-labeling, or ensemble.
+
+## Validation
+{'type': 'stratified', 'n_splits': 5, 'n_bins': 10, 'random_state': 42, 'fold_strategy': 'StratifiedKFold over binned log1p target'}
+
+## Metrics
+Mean Q-error: 24.806048
+Median Q-error: 1.180063
+P95 Q-error: 10.528670
+
+## What Changed
+Manual conservative LightGBM sweep on v003_error_features. Robust L1 objective with metric=mae. Seed 42, same stratified folds as current best. No Optuna, target encoding, XGBoost, new features, ensemble, Kaggle LB, or submission.
+
+## Failure Cases
+See `error_analysis.csv` for the top high-Q-error OOF samples.
+
+## Next Step
+Use the recorded metrics and error analysis to decide the next small step.

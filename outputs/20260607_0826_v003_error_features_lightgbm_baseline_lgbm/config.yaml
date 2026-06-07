@@ -1,0 +1,34 @@
+run:
+  name: baseline_lgbm
+  output_dir: outputs
+  notes: Conservative first LightGBM baseline on v003_error_features. No Optuna, target
+    encoding, pseudo-labeling, ensemble, Kaggle LB, or submission.
+  run_id: 20260607_0826_v003_error_features_lightgbm_baseline_lgbm
+features:
+  version: v003_error_features
+  path: features/v003_error_features
+validation:
+  type: stratified
+  n_splits: 5
+  n_bins: 10
+  random_state: 42
+target:
+  column: Cardinality
+  transform: log1p
+model:
+  name: lightgbm
+  random_state: 42
+  params:
+    objective: regression
+    metric: rmse
+    learning_rate: 0.04
+    num_leaves: 31
+    n_estimators: 1000
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    min_child_samples: 50
+    reg_lambda: 1.0
+    n_jobs: -1
+    verbosity: -1
+resolved_feature_dir: C:\Users\gabri\Documents\机器学习_数值规模查询\features\v003_error_features

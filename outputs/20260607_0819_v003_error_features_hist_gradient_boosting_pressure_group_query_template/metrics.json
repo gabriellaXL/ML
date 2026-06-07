@@ -1,0 +1,85 @@
+{
+  "run_id": "20260607_0819_v003_error_features_hist_gradient_boosting_pressure_group_query_template",
+  "config_path": "C:\\Users\\gabri\\Documents\\机器学习_数值规模查询\\configs\\baseline_sklearn_v003_error_features_group.yaml",
+  "feature_version": "v003_error_features",
+  "model": "hist_gradient_boosting",
+  "target_transform": "log1p",
+  "n_features": 260,
+  "n_train_rows": 50000,
+  "n_test_rows": 5000,
+  "validation": {
+    "type": "group",
+    "group_by": "query_template",
+    "n_splits": 5,
+    "random_state": 42,
+    "shuffle_groups": true,
+    "fold_strategy": "GroupKFold-style pressure validation",
+    "n_unique_groups": 5811
+  },
+  "overall": {
+    "mean_q_error": 18.492489544559614,
+    "median_q_error": 1.7379739310581552,
+    "p90_q_error": 7.0,
+    "p95_q_error": 15.000892857142778,
+    "p99_q_error": 78.57892407218287,
+    "max_q_error": 175471.0
+  },
+  "mean_q_error_check": 18.492489544559614,
+  "folds": [
+    {
+      "fold": 0,
+      "train_rows": 40000,
+      "valid_rows": 10000,
+      "mean_q_error": 19.561338157281156,
+      "median_q_error": 1.624451199448289,
+      "p90_q_error": 6.360628709899574,
+      "p95_q_error": 12.76851351756833,
+      "p99_q_error": 73.55388059701511,
+      "max_q_error": 55370.0
+    },
+    {
+      "fold": 1,
+      "train_rows": 40000,
+      "valid_rows": 10000,
+      "mean_q_error": 15.216191371939814,
+      "median_q_error": 1.8022681573023513,
+      "p90_q_error": 6.728414657563031,
+      "p95_q_error": 14.998146178993236,
+      "p99_q_error": 78.2093442990846,
+      "max_q_error": 53881.0
+    },
+    {
+      "fold": 2,
+      "train_rows": 40000,
+      "valid_rows": 10000,
+      "mean_q_error": 32.70642528011599,
+      "median_q_error": 1.8256169068039096,
+      "p90_q_error": 7.806196366447623,
+      "p95_q_error": 17.371048557353923,
+      "p99_q_error": 85.50437297297307,
+      "max_q_error": 175471.0
+    },
+    {
+      "fold": 3,
+      "train_rows": 40000,
+      "valid_rows": 10000,
+      "mean_q_error": 9.469474473362467,
+      "median_q_error": 1.585577670869446,
+      "p90_q_error": 6.158516735294378,
+      "p95_q_error": 13.334957712035338,
+      "p99_q_error": 73.40354037267093,
+      "max_q_error": 12750.0
+    },
+    {
+      "fold": 4,
+      "train_rows": 40000,
+      "valid_rows": 10000,
+      "mean_q_error": 15.509018440098641,
+      "median_q_error": 1.7900722938519227,
+      "p90_q_error": 7.789177682067228,
+      "p95_q_error": 18.002173913043446,
+      "p99_q_error": 79.0115555555558,
+      "max_q_error": 31238.5
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+run:
+  name: baseline_sklearn
+  output_dir: outputs
+  notes: Same HistGradientBoosting baseline as v001_base, using v002_stats features. No tuning, target encoding, or ensemble.
+
+features:
+  version: v002_stats
+  path: features/v002_stats
+
+validation:
+  type: stratified
+  n_splits: 5
+  n_bins: 10
+  random_state: 42
+
+target:
+  column: Cardinality
+  transform: log1p
+
+model:
+  name: hist_gradient_boosting
+  random_state: 42
+  params:
+    loss: squared_error
+    max_iter: 80
+    learning_rate: 0.06
+    max_leaf_nodes: 31
+    l2_regularization: 0.0
+
